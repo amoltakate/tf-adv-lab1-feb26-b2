@@ -94,10 +94,10 @@ pipeline {
         expression { return env.DEPLOY == "true" }
       }
       steps {
-        sh """
+        sh '''
           terraform workspace select $TARGET_ENV || terraform workspace new $TARGET_ENV
           echo "Using workspace: $(terraform workspace show)"
-        """
+        '''
       }
     }
 
